@@ -1,0 +1,208 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    font-family: 'Inter', sans-serif;
+    background: #000000;
+    color: #ffffff;
+    /* Neon background for entire page */
+    background: linear-gradient(135deg, #000000 0%, #1a0033 20%, #330066 40%, #660066 60%, #cc0066 80%, #ff0066 100%);
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+}
+
+@layer components {
+  .neon-bg {
+    background: 
+      radial-gradient(circle at 20% 50%, rgba(255, 0, 102, 0.3) 0%, transparent 50%),
+      radial-gradient(circle at 80% 50%, rgba(0, 255, 255, 0.2) 0%, transparent 50%),
+      radial-gradient(circle at 50% 20%, rgba(255, 0, 255, 0.2) 0%, transparent 50%);
+  }
+  
+  .neon-spotlight {
+    background: radial-gradient(ellipse at center, rgba(255, 255, 0, 0.2) 0%, transparent 70%);
+  }
+  
+  .neon-button {
+    background: linear-gradient(45deg, #ff0066, #00ffff, #ff0066);
+    background-size: 200% 200%;
+    animation: neonShimmer 2s linear infinite;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 20px rgba(255, 0, 102, 0.6);
+  }
+  
+  .neon-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(255, 0, 102, 0.8), 0 0 40px rgba(0, 255, 255, 0.6);
+  }
+  
+  .neon-character-card {
+    transition: all 0.3s ease;
+    background: linear-gradient(145deg, rgba(255, 0, 102, 0.1), rgba(0, 255, 255, 0.1));
+    border: 2px solid transparent;
+    background-clip: padding-box;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 20px rgba(255, 0, 102, 0.2);
+  }
+  
+  .neon-character-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    border-color: #00ffff;
+    box-shadow: 0 20px 40px rgba(0, 255, 255, 0.4);
+    background: linear-gradient(145deg, rgba(255, 0, 102, 0.2), rgba(0, 255, 255, 0.2));
+  }
+  
+  .neon-avatar {
+    background: linear-gradient(145deg, #ff0066, #00ffff);
+    box-shadow: 0 0 20px rgba(255, 0, 102, 0.6);
+  }
+  
+  .neon-logo {
+    background: linear-gradient(45deg, #ff0066, #00ffff, #ff00ff);
+    box-shadow: 0 0 30px rgba(255, 0, 102, 0.8);
+  }
+  
+  .neon-artwork {
+    background: linear-gradient(145deg, rgba(255, 0, 102, 0.2), rgba(0, 255, 255, 0.2));
+    box-shadow: 0 0 30px rgba(255, 0, 102, 0.3);
+  }
+  
+  .neon-media-card {
+    background: linear-gradient(145deg, rgba(255, 0, 102, 0.1), rgba(0, 255, 255, 0.1));
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.2);
+  }
+  
+  .floating-neon-particles {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  
+  .neon-particle {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: #00ffff;
+    border-radius: 50%;
+    opacity: 0.8;
+    animation: neonFloat 6s ease-in-out infinite;
+    box-shadow: 0 0 10px rgba(0, 255, 255, 0.8);
+  }
+  
+  .neon-light-streaks {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  
+  .neon-streak {
+    position: absolute;
+    width: 2px;
+    height: 100px;
+    background: linear-gradient(to bottom, transparent, #ff0066, #00ffff, transparent);
+    animation: neonStreak 8s linear infinite;
+    opacity: 0.6;
+  }
+  
+  /* Neon section backgrounds */
+  .neon-section-bg {
+    background: transparent;
+    position: relative;
+  }
+  
+  .neon-section-bg::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(255, 0, 102, 0.05), rgba(0, 255, 255, 0.05));
+    pointer-events: none;
+    z-index: -1;
+  }
+}
+
+@layer utilities {
+  .neon-text-glow {
+    text-shadow: 
+      0 0 10px currentColor,
+      0 0 20px currentColor,
+      0 0 30px currentColor;
+  }
+  
+  .neon-body-glow {
+    text-shadow: 0 0 5px rgba(255, 255, 255, 0.3);
+  }
+  
+  .neon-glow {
+    box-shadow: 0 0 20px currentColor;
+  }
+  
+  .neon-marquee {
+    animation: neonMarquee 15s linear infinite;
+  }
+  
+  .neon-glitch-text {
+    animation: neonGlitch 3s infinite;
+    text-shadow: 
+      0 0 10px currentColor,
+      0 0 20px currentColor,
+      0 0 30px currentColor,
+      2px 0 0 rgba(255, 0, 0, 0.8),
+      -2px 0 0 rgba(0, 255, 255, 0.8);
+  }
+}
+
+/* Custom Neon Animations */
+@keyframes neonShimmer {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+@keyframes neonFloat {
+  0%, 100% { transform: translateY(0px) scale(1); opacity: 0.8; }
+  50% { transform: translateY(-20px) scale(1.2); opacity: 1; }
+}
+
+@keyframes neonStreak {
+  0% { transform: translateY(-100px) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.6; }
+  90% { opacity: 0.6; }
+  100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+}
+
+@keyframes neonMarquee {
+  0% { transform: translateX(100%); }
+  100% { transform: translateX(-100%); }
+}
+
+@keyframes neonGlitch {
+  0%, 100% { transform: translate(0); }
+  20% { transform: translate(-2px, 2px); }
+  40% { transform: translate(-2px, -2px); }
+  60% { transform: translate(2px, 2px); }
+  80% { transform: translate(2px, -2px); }
+}
+
+/* Neon Color Variables */
+:root {
+  --neon-pink: #ff0066;
+  --neon-cyan: #00ffff;
+  --neon-yellow: #ffff00;
+  --neon-purple: #ff00ff;
+  --neon-red: #ff0000;
+  --neon-green: #00ff00;
+}
