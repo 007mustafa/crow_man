@@ -254,87 +254,66 @@ const AboutSection = () => {
 const MediaSection = () => {
   const mediaItems = [
     {
-      title: "HOTEL SONG",
-      description: "Experience the musical magic of Hell's finest establishment",
+      title: "Hellish Magic",
+      description: "Experience the dark arts and demonic powers",
+      icon: "🔥",
+      link: "#"
+    },
+    {
+      title: "Infernal Beats",
+      description: "Music that echoes through the depths of Hell",
       icon: "🎵",
-      type: "Music"
+      link: "#"
     },
     {
-      title: "OFFICIAL TRAILER",
-      description: "Get a glimpse into the world of Hazbin Hotel",
-      icon: "🎬",
-      type: "Video"
-    },
-    {
-      title: "BEHIND THE SCENES",
-      description: "Discover the making of this animated masterpiece",
-      icon: "🎭",
-      type: "Documentary"
+      title: "Demonic Tales",
+      description: "Stories from the depths of the underworld",
+      icon: "📖",
+      link: "#"
     }
   ];
 
   return (
-    <section className="py-20 px-4 neon-section-bg relative overflow-hidden">
-      {/* Neon spotlight background effect */}
-      <div className="absolute inset-0 neon-spotlight opacity-30" />
-      
-      <motion.div 
-        className="max-w-6xl mx-auto relative z-10"
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        transition={{ duration: 1 }}
-        viewport={{ once: true }}
-      >
-        <motion.h2 
-          className="text-5xl md:text-6xl font-neon font-bold text-center mb-16 text-neon-yellow neon-glitch-text"
+    <section className="neon-section-bg py-20 relative overflow-hidden">
+      <div className="container mx-auto px-4">
+        <motion.div
+          className="text-center mb-16"
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
         >
-          EXPERIENCE THE HELLISH MAGIC 🔥
-        </motion.h2>
-        
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-16 max-w-4xl mx-auto">
+          <h2 className="text-5xl md:text-6xl font-neon font-black mb-6 text-neon-pink neon-glitch-text">
+            HELLISH MAGIC
+          </h2>
+          <p className="text-xl md:text-2xl text-neon-cyan neon-text-glow max-w-3xl mx-auto">
+            Experience the dark arts and demonic powers that lurk in the shadows
+          </p>
+        </motion.div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-16 max-w-6xl mx-auto">
           {mediaItems.map((item, index) => (
             <motion.div
-              key={item.title}
-              className="neon-media-card backdrop-blur-sm rounded-xl p-6 text-center transition-all duration-300 group relative w-64 h-64"
-              initial={{ opacity: 0, y: 50 }}
+              key={index}
+              className="neon-media-card rounded-xl p-8 backdrop-blur-sm relative w-80 h-80 flex flex-col items-center justify-center text-center"
+              initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: index * 0.2 }}
-              viewport={{ once: true }}
-              whileHover={{ 
-                scale: 1.05, 
-                boxShadow: "0 20px 40px rgba(255, 102, 0, 0.3)" 
-              }}
+              transition={{ duration: 0.6, delay: index * 0.2 }}
+              whileHover={{ scale: 1.05 }}
             >
-              {/* Casino Lights Frame */}
-              <div className="casino-lights-frame-media" />
-              
-              <div className="text-5xl mb-3 group-hover:scale-110 transition-transform duration-300 relative z-10">
-                {item.icon}
+              {/* Crow Image with Bold Dotted Border */}
+              <div className="w-80 h-80 mb-6 relative">
+                <div className="w-full h-full border-8 border-dotted border-neon-yellow rounded-lg flex items-center justify-center p-2">
+                  <img 
+                    src="images/crow.jpeg" 
+                    alt="Crow" 
+                    className="w-full h-full object-cover rounded-lg"
+                  />
+                </div>
               </div>
-              <div className="text-xs text-neon-cyan mb-2 font-semibold tracking-wider neon-text-glow relative z-10">
-                {item.type}
-              </div>
-              <h3 className="text-lg font-neon font-bold text-neon-pink mb-2 neon-text-glow relative z-10">
-                {item.title}
-              </h3>
-              <p className="text-xs text-white leading-relaxed neon-body-glow relative z-10 mb-3">
-                {item.description}
-              </p>
-              <motion.button
-                className="px-4 py-2 neon-button text-black font-bold rounded-lg relative z-10 text-sm"
-                whileHover={{ scale: 1.05, rotate: [0, -1, 1, -1, 0] }}
-                whileTap={{ scale: 0.95 }}
-              >
-                Watch Now
-              </motion.button>
             </motion.div>
           ))}
         </div>
-      </motion.div>
+      </div>
     </section>
   );
 };
@@ -406,26 +385,23 @@ const Footer = () => {
 
 // Main App Component
 function App() {
-  const [isLoaded, setIsLoaded] = useState(false);
-
-  useEffect(() => {
-    setIsLoaded(true);
-  }, []);
-
-  if (!isLoaded) {
-    return (
-      <div className="min-h-screen bg-black flex items-center justify-center">
-        <div className="text-neon-pink text-2xl font-neon neon-text-glow">Loading...</div>
-      </div>
-    );
-  }
-
   return (
-    <div className="App">
+    <div className="min-h-screen neon-bg relative overflow-x-hidden">
+      <FloatingNeonParticles />
+      
+      {/* Hero Section */}
       <HeroSection />
-      <CharacterShowcase />
-      <AboutSection />
+      
+      {/* Hellish Magic Section */}
       <MediaSection />
+      
+      {/* Character Showcase */}
+      <CharacterShowcase />
+      
+      {/* About Section */}
+      <AboutSection />
+      
+      {/* Footer */}
       <Footer />
     </div>
   );
