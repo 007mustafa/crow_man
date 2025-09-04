@@ -31,6 +31,8 @@ module.exports = {
         'body': ['Inter', 'sans-serif'],
         'neon': ['Orbitron', 'monospace'],
         'neon-secondary': ['Rajdhani', 'sans-serif'],
+        'nosifer': ['Nosifer', 'cursive'],
+        'creepster': ['Creepster', 'cursive'],
       },
       animation: {
         'curtain-reveal': 'curtainReveal 1.5s ease-out',

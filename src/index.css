@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=Nosifer:wght@400&family=Creepster:wght@400&display=swap');
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -29,6 +29,136 @@
       radial-gradient(circle at 10% 80%, rgba(255, 69, 0, 0.4) 0%, transparent 40%),
       radial-gradient(circle at 90% 20%, rgba(255, 140, 0, 0.3) 0%, transparent 40%),
       radial-gradient(circle at 70% 70%, rgba(255, 0, 0, 0.2) 0%, transparent 40%);
+  }
+
+  /* Hell-themed Navbar Styles */
+  .hell-navbar {
+    background: linear-gradient(135deg, rgba(0, 0, 0, 0.3) 0%, rgba(20, 0, 0, 0.2) 50%, rgba(0, 0, 0, 0.3) 100%);
+    backdrop-filter: blur(10px);
+    border-bottom: 2px solid rgba(255, 69, 0, 0.3);
+    box-shadow: 0 4px 20px rgba(255, 0, 0, 0.2);
+  }
+
+  .hell-navbar::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #ff4500, #ff6600, #ff4500, transparent);
+    animation: hellNavbarGlow 3s ease-in-out infinite;
+  }
+
+  .hell-navbar-scrolled {
+    background: linear-gradient(135deg, rgba(0, 0, 0, 0.6) 0%, rgba(30, 0, 0, 0.5) 50%, rgba(0, 0, 0, 0.6) 100%);
+    border-bottom: 2px solid rgba(255, 69, 0, 0.5);
+    box-shadow: 0 4px 30px rgba(255, 0, 0, 0.3);
+  }
+
+  .hell-nav-link {
+    position: relative;
+    transition: all 0.3s ease;
+    text-shadow: 0 0 10px rgba(255, 69, 0, 0.5);
+  }
+
+  .hell-nav-link:hover {
+    text-shadow: 0 0 15px rgba(255, 69, 0, 0.8), 0 0 25px rgba(255, 140, 0, 0.6);
+    transform: translateY(-2px);
+  }
+
+  .hell-nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #ff4500, #ff6600, #ff4500);
+    transition: width 0.3s ease;
+    box-shadow: 0 0 10px rgba(255, 69, 0, 0.8);
+  }
+
+  .hell-nav-link:hover::after {
+    width: 100%;
+  }
+
+  /* Nosifer Font with Dripping Effect */
+  .nosifer-dripping {
+    font-family: 'Nosifer', cursive;
+    animation: drippingText 3s ease-in-out infinite;
+    position: relative;
+  }
+
+  .nosifer-dripping::before {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 0;
+    right: 0;
+    height: 0px;
+    background: transparent;
+    animation: none;
+  }
+
+  /* Fire Glow Text Effect */
+  .fire-glow-text {
+    animation: fireGlow 6s ease-in-out infinite;
+    color: #FFD700;
+    font-weight: 900;
+  }
+
+  /* Blood Red Hover Effects */
+  .blood-red-hover {
+    transition: all 0.3s ease;
+  }
+
+  .blood-red-hover:hover {
+    color: #8B0000 !important;
+    text-shadow: 
+      0 0 10px #8B0000,
+      0 0 20px #A00000,
+      0 0 30px #B00000;
+    transform: scale(1.05);
+  }
+
+  /* Molten Orange Hover Effects */
+  .molten-orange-hover {
+    transition: all 0.3s ease;
+  }
+
+  .molten-orange-hover:hover {
+    color: #FF4500 !important;
+    text-shadow: 
+      0 0 10px #FF4500,
+      0 0 20px #FF6600,
+      0 0 30px #FF8800;
+    transform: scale(1.05);
+  }
+
+  /* Flame Particle */
+  .flame-particle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: radial-gradient(circle, #ff0000, #ff4500, #ff6600);
+    border-radius: 50%;
+    animation: flameFloat 4s ease-in-out infinite;
+    opacity: 0.8;
+  }
+
+  /* Creepster Font with Hero Styling */
+  .creepster-hero-style {
+    font-family: 'Creepster', cursive;
+    animation: fireGlow 6s ease-in-out infinite;
+    color: #FFD700;
+    font-weight: 900;
+  }
+
+  /* Yellow Subheading */
+  .yellow-subheading {
+    color: #FFD700;
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.8);
   }
   
   .neon-spotlight {
@@ -533,6 +663,78 @@
       0 0 12px rgba(255, 140, 0, 0.5),
       0 0 18px rgba(255, 140, 0, 0.3);
     opacity: 0.7;
+  }
+}
+
+@keyframes hellNavbarGlow {
+  0%, 100% { 
+    opacity: 0.6;
+    box-shadow: 0 0 10px rgba(255, 69, 0, 0.5);
+  }
+  50% { 
+    opacity: 1;
+    box-shadow: 0 0 20px rgba(255, 69, 0, 0.8), 0 0 30px rgba(255, 140, 0, 0.4);
+  }
+}
+
+@keyframes drippingText {
+  0% { 
+    transform: translateY(0);
+    filter: drop-shadow(0 0 5px rgba(255, 215, 0, 0.8));
+  }
+  25% { 
+    transform: translateY(2px);
+    filter: drop-shadow(0 0 8px rgba(255, 255, 0, 0.9));
+  }
+  50% { 
+    transform: translateY(4px);
+    filter: drop-shadow(0 0 12px rgba(255, 165, 0, 1));
+  }
+  75% { 
+    transform: translateY(2px);
+    filter: drop-shadow(0 0 8px rgba(255, 255, 0, 0.9));
+  }
+  100% { 
+    transform: translateY(0);
+    filter: drop-shadow(0 0 5px rgba(255, 215, 0, 0.8));
+  }
+}
+
+@keyframes fireGlow {
+  0%, 100% { 
+    text-shadow: 
+      0 0 8px rgba(255, 140, 0, 0.6),
+      0 0 16px rgba(255, 165, 0, 0.5),
+      0 0 24px rgba(255, 69, 0, 0.4),
+      0 0 32px rgba(255, 45, 0, 0.3);
+    filter: blur(0.3px);
+  }
+  50% { 
+    text-shadow: 
+      0 0 12px rgba(255, 140, 0, 0.8),
+      0 0 24px rgba(255, 165, 0, 0.7),
+      0 0 36px rgba(255, 69, 0, 0.6),
+      0 0 48px rgba(255, 45, 0, 0.5);
+    filter: blur(0.5px);
+  }
+}
+
+@keyframes flameFloat {
+  0%, 100% { 
+    transform: translateY(0px) translateX(0px) rotate(0deg);
+    opacity: 0.8;
+  }
+  25% { 
+    transform: translateY(-10px) translateX(5px) rotate(5deg);
+    opacity: 1;
+  }
+  50% { 
+    transform: translateY(-20px) translateX(-5px) rotate(-5deg);
+    opacity: 0.9;
+  }
+  75% { 
+    transform: translateY(-10px) translateX(3px) rotate(3deg);
+    opacity: 1;
   }
 }
 
